@@ -1,0 +1,9 @@
+# Netlify build config for the V5 Prime TanStack Start site.
+# The Nitro Netlify preset writes the function + static assets into `.netlify/`,
+# which Netlify auto-detects — no `publish` directory needed.
+[build]
+  command = "npm run build:netlify"
+
+[build.environment]
+  NODE_VERSION = "20"
+  DEPLOY_TARGET = "netlify"
