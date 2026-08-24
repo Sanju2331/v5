@@ -3,7 +3,8 @@ import ReactDOM from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
-import './styles.css' 
+import { Analytics } from '@vercel/analytics/react';
+import './styles.css'
 
 // 1. Create the QueryClient instance
 const queryClient = new QueryClient()
@@ -29,6 +30,7 @@ if (!rootElement.innerHTML) {
   root.render(
     <React.StrictMode>
       <RouterProvider router={router} />
+      <Analytics />
     </React.StrictMode>,
   )
 }
