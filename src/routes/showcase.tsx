@@ -224,7 +224,7 @@ function ProjectASection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-20">
           <FadeIn delay={0.1} className="bg-white rounded-[1.5rem] p-6 sm:p-8 border border-gold/10 shadow-sm flex flex-col items-center text-center hover:shadow-md transition-shadow">
             <span className="text-gold-deep text-xl sm:text-2xl mb-3 font-medium">₹</span>
-            <div className="text-3xl sm:text-4xl font-display text-forest-deep">₹629/-</div>
+            <div className="text-3xl sm:text-4xl font-display text-forest-deep">₹749/-</div>
             <div className="text-[9px] sm:text-[10px] text-forest/60 font-bold uppercase tracking-[0.15em] mt-2">Per Square Yard</div>
           </FadeIn>
           
@@ -1181,7 +1181,6 @@ function ClosingBanner() {
     </section>
   );
 }
-
 function ShowcasePageInner() {
   const [filter, setFilter] = useState<"All" | "Aerial" | "Photos" | "Videos">("All");
   const [lightbox, setLightbox] = useState<MediaItem | null>(null);
@@ -1193,9 +1192,10 @@ function ShowcasePageInner() {
       <SiteNav transparent />
       
       {/* ============================================================
-          HERO SECTION
+          HERO SECTION - FULL PAGE WITH PROPER NAVBAR SPACING
           ============================================================ */}
-      <section className="relative h-screen min-h-[800px] w-full overflow-hidden flex items-center justify-center text-cream">
+      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center text-cream">
+        {/* Background */}
         <div className="absolute inset-0 z-0">
           <motion.img 
             initial={{ scale: 1.1 }}
@@ -1209,7 +1209,7 @@ function ShowcasePageInner() {
           <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-transparent to-black/40" />
         </div>
 
-        {/* Green Particles - Flowing upward */}
+        {/* Green Particles */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           {[...Array(30)].map((_, i) => (
             <motion.div
@@ -1238,7 +1238,7 @@ function ShowcasePageInner() {
           ))}
         </div>
 
-        {/* Larger green particles - floating slowly */}
+        {/* Larger green particles */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           {[...Array(10)].map((_, i) => (
             <motion.div
@@ -1267,32 +1267,33 @@ function ShowcasePageInner() {
           ))}
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 w-full mt-20 flex flex-col md:flex-row justify-between items-center gap-12">
+        {/* Content - Centered with navbar spacing */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 w-full h-full flex flex-col md:flex-row justify-center md:justify-between items-center gap-8 md:gap-12 pt-20 sm:pt-24 lg:pt-28 pb-8">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="max-w-2xl"
+            className="max-w-2xl flex-1"
           >
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold/50 bg-black/50 backdrop-blur-md text-gold text-xs tracking-[0.3em] uppercase mb-6 shadow-xl">
               <Sprout className="w-4 h-4" /> V5 Prime X Shashi Agro's Flagship Cloud Farming Project
             </div>
-            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">
               Premium Projects.<br/>
               <span className="italic text-gold drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">Prosperous Futures.</span>
             </h1>
             <p className="mt-4 text-gold tracking-[0.3em] text-sm uppercase font-display drop-shadow-lg">
               The Future of Wealth is Natural
             </p>
-            <p className="mt-6 text-lg sm:text-xl text-white/95 leading-relaxed font-medium max-w-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+            <p className="mt-6 text-base sm:text-lg md:text-xl text-white/95 leading-relaxed font-medium max-w-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
               The healthiest soil is the greatest wealth. Experience the 250+ acre Cloud Farming ecosystem—where clean food, productive land, and sustainable tech converge.
             </p>
             
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              <a href="#pricing" className="inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm font-semibold text-forest-deep bg-gradient-to-r from-gold to-yellow-400 hover:scale-105 transition-transform shadow-[0_4px_14px_rgba(212,175,55,0.4)]">
+            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
+              <a href="#pricing" className="inline-flex items-center gap-3 rounded-full px-6 sm:px-8 py-3 sm:py-4 text-sm font-semibold text-forest-deep bg-gradient-to-r from-gold to-yellow-400 hover:scale-105 transition-transform shadow-[0_4px_14px_rgba(212,175,55,0.4)]">
                 View Pricing & Tiers <ArrowRight className="w-4 h-4" />
               </a>
-              <a href="#concept" className="inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm font-semibold text-white border border-gold/40 hover:bg-gold/20 backdrop-blur-md transition-colors bg-black/40 shadow-lg">
+              <a href="#concept" className="inline-flex items-center gap-3 rounded-full px-6 sm:px-8 py-3 sm:py-4 text-sm font-semibold text-white border border-gold/40 hover:bg-gold/20 backdrop-blur-md transition-colors bg-black/40 shadow-lg">
                 Explore the Estate
               </a>
             </div>
@@ -1302,7 +1303,7 @@ function ShowcasePageInner() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="flex flex-col gap-4 w-full md:w-auto"
+            className="flex flex-col gap-3 sm:gap-4 w-full md:w-auto md:min-w-[220px]"
           >
             {[
               { l: "Ecosystem Size", v: "250+ Acres", icon: MapPin },
@@ -1310,29 +1311,32 @@ function ShowcasePageInner() {
               { l: "Water Security", v: "fully integrated", icon: Droplets },
               { l: "Premium Crops", v: "Diversified Yields", icon: Leaf },
             ].map((stat, i) => (
-              <div key={i} className="group flex items-center gap-5 rounded-2xl border border-white/20 bg-black/50 backdrop-blur-xl px-6 py-5 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:border-gold/60 transition-colors cursor-default">
-                <div className="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center border border-gold/40">
-                  <stat.icon className="w-5 h-5 text-gold group-hover:scale-110 transition-transform" />
+              <div key={i} className="group flex items-center gap-4 sm:gap-5 rounded-2xl border border-white/20 bg-black/50 backdrop-blur-xl px-4 sm:px-6 py-3 sm:py-4 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:border-gold/60 transition-colors cursor-default">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gold/15 flex items-center justify-center border border-gold/40">
+                  <stat.icon className="w-4 h-4 sm:w-5 sm:h-5 text-gold group-hover:scale-110 transition-transform" />
                 </div>
                 <div>
-                  <div className="text-[10px] tracking-[0.2em] uppercase text-white/80 drop-shadow-md">{stat.l}</div>
-                  <div className="font-display text-2xl text-white mt-1 drop-shadow-md">{stat.v}</div>
+                  <div className="text-[8px] sm:text-[10px] tracking-[0.2em] uppercase text-white/80 drop-shadow-md">{stat.l}</div>
+                  <div className="font-display text-lg sm:text-2xl text-white mt-0.5 drop-shadow-md">{stat.v}</div>
                 </div>
               </div>
             ))}
           </motion.div>
         </div>
 
+        {/* Scroll indicator */}
         <motion.a 
           href="#concept"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gold hover:text-yellow-300 flex flex-col items-center gap-2 transition-colors z-20 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+          className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 text-gold hover:text-yellow-300 flex flex-col items-center gap-2 transition-colors z-20 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
         >
           <span className="text-[10px] tracking-[0.3em] uppercase font-bold">Scroll</span>
           <ChevronDown className="w-5 h-5" />
         </motion.a>
       </section>
+
+      {/* ... rest of your sections ... */}
 
       {/* ============================================================
           REORDERED SECTIONS - LOGICAL NARRATIVE FLOW

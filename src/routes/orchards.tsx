@@ -64,7 +64,7 @@ function FaqSection() {
     },
     {
       q: "What is the investment return for Super Napier Grass?",
-      a: "Investors receive a 70% crop value share annually, with an estimated ₹12,000 per year in food credits. The land is priced at ₹331 per square yard, with a total per acre value of ₹16,02,040."
+      a: "Investors receive a 70% crop value share annually, with an estimated ₹12,000 per year in food credits. The land is priced at ₹349 per square yard, with a total per acre value of ₹16,02,040."
     },
     {
       q: "What is SATAT and how does it benefit this project?",
@@ -134,9 +134,9 @@ export const Route = createFileRoute("/orchards")({
   head: () => ({
     meta: [
       { title: "Super Napier Grass & CBG Plant — V5 Prime" },
-      { name: "description", content: "Super Napier Grass — Project B: High-yield bio-energy grass. 331 rupees per sq yard, 70% crop value, ₹12,000 food credit annually. Ideal feedstock for our CBG plant." },
+      { name: "description", content: "Super Napier Grass — Project B: High-yield bio-energy grass. ₹349 rupees per sq yard, 70% crop value, ₹12,000 food credit annually. Ideal feedstock for our CBG plant." },
       { property: "og:title", content: "V5 Prime — Super Napier Grass & CBG Plant" },
-      { property: "og:description", content: "High-yield Super Napier Grass for CBG feedstock. Land price ₹331/sq yard." },
+      { property: "og:description", content: "High-yield Super Napier Grass for CBG feedstock. Land price ₹349/sq yard." },
       { property: "og:image", content: napierGrass1 },
     ],
   }),
@@ -159,7 +159,7 @@ const napierBenefits = [
 ];
 
 const napierStats = [
-  { icon: IndianRupee, value: "₹331", label: "Per Square Yard" },
+  { icon: IndianRupee, value: "₹349", label: "Per Square Yard" },
   { icon: Percent, value: "70%", label: "Crop Value Share" },
   { icon: Gift, value: "₹12,000", label: "Food Credit / Year" },
   { icon: Truck, value: "16,02,040", label: "Per Acre Value" },
@@ -235,7 +235,7 @@ function OrchardsPage() {
           aria-hidden
           className="absolute inset-0"
           style={{
-            backgroundImage: "url(https://nexgenenergia.com/public/PicUpload/plant_img.jpg)",
+            backgroundImage: "url(https://mojjpune.com/images/cbg/biogasplant.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -398,7 +398,7 @@ function OrchardsPage() {
               </div>
               <div>
                 <span className="text-muted-foreground">Land Price:</span>
-                <span className="ml-2 text-gold-deep font-display text-lg">₹331/sq yd</span>
+                <span className="ml-2 text-gold-deep font-display text-lg">₹349/sq yd</span>
               </div>
             </div>
           </div>
@@ -731,7 +731,7 @@ function OrchardsPage() {
             <div className="flex-1 min-w-0">
               <h3 className="font-display text-2xl sm:text-3xl text-foreground">Invest in Super Napier Grass Today</h3>
               <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-2xl">
-                Land at ₹331/sq yd · 70% crop value · ₹12,000 annual food credit.
+                Land at ₹349/sq yd · 70% crop value · ₹12,000 annual food credit.
                 Perfect feedstock for our CBG plant — sustainable and profitable.
               </p>
             </div>
