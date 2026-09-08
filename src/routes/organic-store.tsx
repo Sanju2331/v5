@@ -898,7 +898,7 @@ function ComingSoonOrganicStore() {
             
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/20 backdrop-blur px-4 py-1.5 mb-6">
-                <p className="text-[10px] sm:text-[11px] tracking-[0.4em] text-gold uppercase">PROJECT-B   </p>
+                <p className="text-[10px] sm:text-[11px] tracking-[0.4em] text-gold uppercase">PROJECT-C   </p>
                 <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
                 <p className="text-[10px] sm:text-[11px] tracking-[0.4em] text-gold uppercase"> Coming Soon</p>
               </div>

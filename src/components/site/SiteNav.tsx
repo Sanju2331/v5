@@ -19,7 +19,13 @@ const navigationItems = [
 
 const POPUP_DELAY = 4000;
 
-export function SiteNav({ transparent = false }: { transparent?: boolean }) {
+export function SiteNav({ 
+  transparent = false,
+  brandSize = "default"
+}: { 
+  transparent?: boolean;
+  brandSize?: "default" | "small" | "compact";
+}) {
   const [open, setOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -84,19 +90,50 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
 
   const isTransparent = transparent && !scrolled && !open;
 
+  // Brand size classes - Balanced approach
+  const getBrandSizeClasses = () => {
+    if (brandSize === "compact") {
+      return {
+        mainText: "text-[10px] sm:text-base tracking-[0.12em] sm:tracking-[0.2em]",
+        subText: "text-[5px] sm:text-[7px] tracking-[0.15em] sm:tracking-[0.25em]",
+        container: "gap-0 sm:gap-0.5",
+        wrapper: "scale-80 sm:scale-90 origin-left",
+        logoGap: "gap-1.5 sm:gap-4 lg:gap-6"
+      };
+    }
+    if (brandSize === "small") {
+      return {
+        mainText: "text-[11px] sm:text-lg tracking-[0.18em] sm:tracking-[0.24em]",
+        subText: "text-[5.5px] sm:text-[8px] tracking-[0.2em] sm:tracking-[0.28em]",
+        container: "gap-0 sm:gap-0.5",
+        wrapper: "scale-85 sm:scale-95 origin-left",
+        logoGap: "gap-2 sm:gap-4 lg:gap-6"
+      };
+    }
+    return {
+      mainText: "text-sm sm:text-xl tracking-[0.22em] sm:tracking-[0.28em]",
+      subText: "text-[6.5px] sm:text-[9px] tracking-[0.26em] sm:tracking-[0.32em]",
+      container: "gap-0.5 sm:gap-1",
+      wrapper: "",
+      logoGap: "gap-2 sm:gap-3.5"
+    };
+  };
+
+  const brandClasses = getBrandSizeClasses();
+
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-          isTransparent ? "py-5 sm:py-6" : "py-3 sm:py-3.5"
+          isTransparent ? "py-4 sm:py-6" : "py-2.5 sm:py-3.5"
         }`}
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6">
           <div
-            className={`relative flex items-center justify-between gap-2 sm:gap-4 rounded-full transition-all duration-500 min-h-[58px] sm:min-h-[64px] ${
+            className={`relative flex items-center justify-between gap-1.5 sm:gap-4 rounded-full transition-all duration-500 min-h-[52px] sm:min-h-[64px] ${
               isTransparent
                 ? "bg-transparent border border-transparent px-2 py-1"
-                : "bg-forest-deep/90 backdrop-blur-lg border border-gold/20 shadow-2xl px-3.5 sm:px-6 py-2"
+                : "bg-forest-deep/90 backdrop-blur-lg border border-gold/20 shadow-2xl px-3 sm:px-6 py-1.5 sm:py-2"
             }`}
           >
             {/* Brand Section: Home = [Logo][Text], Cloud Farming = [Text][Logo] (Shashi to the right) */}
@@ -104,20 +141,20 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
               to="/"
               className={`flex items-center shrink-0 z-10 overflow-visible transition-all duration-500 ${
                 isCloudFarming
-                  ? "flex-row-reverse gap-4 sm:gap-6"
-                  : "flex-row gap-2 sm:gap-3.5"
-              }`}
+                  ? `flex-row-reverse ${brandClasses.logoGap}`
+                  : `flex-row gap-1.5 sm:gap-3.5`
+              } ${brandClasses.wrapper}`}
             >
               {/* Logo Container */}
               <div
                 className={`relative shrink-0 flex items-center justify-center overflow-visible transition-all duration-500 ${
                   isCloudFarming
                     ? isTransparent
-                      ? "h-[196px] w-[196px] sm:h-[224px] sm:w-[224px] -my-16"
-                      : "h-24 w-24 sm:h-28 sm:w-28 -top-3 sm:-top-1 -my-6"
+                      ? "h-[160px] w-[160px] sm:h-[190px] sm:w-[190px] lg:h-[210px] lg:w-[210px] -my-12 sm:-my-16 lg:-my-[72px]"
+                      : "h-[110px] w-[110px] sm:h-[140px] sm:w-[140px] lg:h-[155px] lg:w-[155px] -my-7 sm:-my-10 lg:-my-11"
                     : isTransparent
-                      ? "h-[120px] w-[120px] sm:h-[160px] sm:w-[160px] -my-9 sm:-my-12"
-                      : "h-14 w-14 sm:h-20 sm:w-20 -top-1.5 sm:-top-1 -my-2.5 sm:-my-4"
+                      ? "h-[100px] w-[100px] sm:h-[120px] sm:w-[120px] lg:h-[160px] lg:w-[160px] -my-7 sm:-my-9 lg:-my-12"
+                      : "h-12 w-12 sm:h-14 sm:w-14 lg:h-20 lg:w-20 -top-1 sm:-top-1.5 lg:-top-1 -my-2 sm:-my-2.5 lg:-my-4"
                 }`}
               >
                 <img
@@ -127,8 +164,8 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
                   className={`w-full h-full object-contain transition-all duration-500 ${
                     isCloudFarming
                       ? isTransparent
-                        ? "scale-[1.4]"
-                        : "scale-[1.54] drop-shadow-md"
+                        ? "scale-[1.05] sm:scale-[1.1]"
+                        : "scale-[1.25] sm:scale-[1.3] drop-shadow-md"
                       : isTransparent
                         ? "scale-100"
                         : "scale-110 drop-shadow-md"
@@ -138,20 +175,20 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
 
               {/* V5 PRIME Brand Text */}
               <span
-                className={`leading-none flex flex-col gap-0.5 sm:gap-1 transition-all duration-500 z-10 ${
+                className={`leading-none flex flex-col transition-all duration-500 z-10 ${
                   isTransparent ? "text-cream" : "text-gold"
-                }`}
+                } ${brandClasses.container}`}
               >
-                <span className="block font-display text-sm sm:text-xl tracking-[0.22em] sm:tracking-[0.28em] drop-shadow-sm">
+                <span className={`block font-display drop-shadow-sm ${brandClasses.mainText}`}>
                   V5 PRIME
                 </span>
-                <span className="block text-[6.5px] sm:text-[9px] tracking-[0.26em] sm:tracking-[0.32em] opacity-70 uppercase mt-0.5 drop-shadow-sm">
+                <span className={`block opacity-70 uppercase mt-0 drop-shadow-sm ${brandClasses.subText}`}>
                   Vision to Victory
                 </span>
               </span>
             </Link>
 
-            {/* Center Navigation */}
+            {/* Center Navigation - Hidden on mobile */}
             <nav className="hidden lg:flex flex-1 justify-center px-4 z-10">
               <ul className="flex items-center gap-5 xl:gap-8">
                 {navigationItems.map((item, index) => {
@@ -200,25 +237,26 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
               </ul>
             </nav>
 
-            {/* CTA & Mobile Toggle (Navbar top clean without WhatsApp) */}
-            <div className="flex items-center justify-end gap-2 sm:gap-4 shrink-0 z-10">
-              {/* Book Us CTA */}
+            {/* CTA & Mobile Toggle */}
+            <div className="flex items-center justify-end gap-1.5 sm:gap-4 shrink-0 z-10">
+              {/* Book Us CTA - Shows "Book" on mobile, "Book Us" on desktop */}
               <button
                 type="button"
                 onClick={() => setContactOpen(true)}
-                className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] sm:px-6 sm:py-2.5 sm:text-xs font-bold text-forest-deep uppercase tracking-wider transition-transform hover:scale-105 active:scale-95 shrink-0"
+                className="inline-flex items-center rounded-full px-2.5 py-1.5 text-[10px] sm:px-6 sm:py-2.5 sm:text-xs font-bold text-forest-deep uppercase tracking-wider transition-transform hover:scale-105 active:scale-95 shrink-0"
                 style={{
                   background: "var(--gradient-gold)",
                   boxShadow: "var(--shadow-gold)",
                 }}
               >
-                Book Us
+                <span className="sm:hidden">Book</span>
+                <span className="hidden sm:inline">Book Us</span>
               </button>
 
               <button
                 type="button"
                 aria-label="Menu"
-                className={`lg:hidden p-2 sm:p-2.5 rounded-full border backdrop-blur-sm transition-colors ${
+                className={`lg:hidden p-1.5 sm:p-2.5 rounded-full border backdrop-blur-sm transition-colors ${
                   isTransparent
                     ? "border-white/20 bg-black/20 text-cream"
                     : "border-gold/40 bg-black/30 text-gold"
@@ -229,9 +267,9 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
                 }}
               >
                 {open ? (
-                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <X className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 ) : (
-                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <Menu className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 )}
               </button>
             </div>
@@ -240,22 +278,22 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
 
         {/* Mobile Menu Dropdown */}
         {open && (
-          <div className="lg:hidden mx-3 mt-3 rounded-3xl bg-forest-deep/95 backdrop-blur-xl border border-gold/25 px-6 py-6 flex flex-col gap-2 text-cream shadow-2xl">
+          <div className="lg:hidden mx-3 mt-2 sm:mt-3 rounded-2xl sm:rounded-3xl bg-forest-deep/95 backdrop-blur-xl border border-gold/25 px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-1 sm:gap-2 text-cream shadow-2xl">
             {navigationItems.map((l) => (
               <Link
                 key={l.name}
                 to={l.href}
                 onClick={() => setOpen(false)}
-                className="py-3.5 text-lg font-display border-b border-gold/10 last:border-0 flex items-center justify-between hover:text-gold transition-colors"
+                className="py-2.5 sm:py-3.5 text-base sm:text-lg font-display border-b border-gold/10 last:border-0 flex items-center justify-between hover:text-gold transition-colors"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   {l.name === "Organic Store" && (
-                    <Store className="w-5 h-5 text-gold" />
+                    <Store className="w-4 h-4 sm:w-5 sm:h-5 text-gold" />
                   )}
                   <span>{l.name}</span>
                 </div>
                 {l.isNew && (
-                  <span className="text-[9px] bg-gold text-forest-deep font-bold px-2 py-1 rounded-full animate-pulse">
+                  <span className="text-[8px] sm:text-[9px] bg-gold text-forest-deep font-bold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full animate-pulse">
                     NEW
                   </span>
                 )}
@@ -268,7 +306,7 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
                 setOpen(false);
                 setContactOpen(true);
               }}
-              className="mt-4 w-full inline-flex items-center justify-center rounded-full px-5 py-4 text-sm font-bold text-forest-deep uppercase tracking-widest hover:scale-[1.02] transition-transform"
+              className="mt-2 sm:mt-4 w-full inline-flex items-center justify-center rounded-full px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm font-bold text-forest-deep uppercase tracking-widest hover:scale-[1.02] transition-transform"
               style={{
                 background: "var(--gradient-gold)",
                 boxShadow: "var(--shadow-gold)",

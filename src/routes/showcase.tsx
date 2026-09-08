@@ -132,7 +132,7 @@ function ScrollTopButton() {
 
 function CoreConcepts() {
   return (
-    <section id="concept" className="py-24 bg-white text-forest-deep border-b border-border relative overflow-hidden">
+    <section id="concept" className="scroll-mt-20 sm:scroll-mt-0 py-24 bg-white text-forest-deep border-b border-border relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-6">
         <FadeIn className="text-center mb-16">
           <p className="text-gold-deep tracking-[0.4em] text-xs uppercase font-semibold">Core Concepts</p>
@@ -206,7 +206,7 @@ function ProjectOverview() {
 // 🆕 REPLACED SUPER NAPIER PROJECT WITH PROJECT A: CLOUD FARMING
 function ProjectASection() {
   return (
-    <section id="project-a" className="py-24 bg-[#F9F7F3] text-forest-deep border-b border-border relative overflow-hidden">
+    <section id="project-a" className="scroll-mt-20 sm:scroll-mt-0 py-24 bg-[#F9F7F3] text-forest-deep border-b border-border relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-6">
         
         {/* Header */}
@@ -736,12 +736,12 @@ function GallerySection({ visible, setFilter, filter, setLightbox, tags }: any) 
   };
 
   return (
-    <section id="gallery" className="py-24 sm:py-32 bg-secondary border-b border-border">
+    <section id="gallery" className="scroll-mt-20 sm:scroll-mt-0 py-24 sm:py-32 bg-secondary border-b border-border">
       <div className="mx-auto max-w-7xl px-6">
         <FadeIn className="text-center mb-16">
-           <p className="text-[11px] tracking-[0.4em] uppercase text-gold-deep font-semibold">Gallery</p>
-           <h2 className="font-display text-4xl sm:text-5xl text-forest-deep mt-4">Inside the <span className="italic text-gold-deep">Estate.</span></h2>
-           <p className="mt-4 text-forest/70 text-sm sm:text-base">A live feed of on-ground project verification, drone passes, and infrastructure.</p>
+          <p className="text-[11px] tracking-[0.4em] uppercase text-gold-deep font-semibold">Gallery</p>
+          <h2 className="font-display text-4xl sm:text-5xl text-forest-deep mt-4">Inside the <span className="italic text-gold-deep">Estate.</span></h2>
+          <p className="mt-4 text-forest/70 text-sm sm:text-base">A live feed of on-ground project verification, drone passes, and infrastructure.</p>
         </FadeIn>
 
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-12">
@@ -1181,6 +1181,7 @@ function ClosingBanner() {
     </section>
   );
 }
+
 function ShowcasePageInner() {
   const [filter, setFilter] = useState<"All" | "Aerial" | "Photos" | "Videos">("All");
   const [lightbox, setLightbox] = useState<MediaItem | null>(null);
@@ -1192,9 +1193,9 @@ function ShowcasePageInner() {
       <SiteNav transparent />
       
       {/* ============================================================
-          HERO SECTION - FULL PAGE WITH PROPER NAVBAR SPACING
+          HERO SECTION - MOBILE ONLY PADDING & RESPONSIVE HEIGHT
           ============================================================ */}
-      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center text-cream">
+      <section className="relative min-h-screen sm:min-h-0 sm:h-screen w-full overflow-hidden flex items-center justify-center text-cream pt-24 sm:pt-0 pb-12 sm:pb-0">
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <motion.img 
@@ -1267,8 +1268,8 @@ function ShowcasePageInner() {
           ))}
         </div>
 
-        {/* Content - Centered with navbar spacing */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 w-full h-full flex flex-col md:flex-row justify-center md:justify-between items-center gap-8 md:gap-12 pt-20 sm:pt-24 lg:pt-28 pb-8">
+        {/* Content - Centered with mobile-only padding */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 w-full flex flex-col md:flex-row justify-center md:justify-between items-center gap-8 md:gap-12 pt-4 pb-12 sm:pt-24 lg:pt-28 sm:pb-10">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -1335,8 +1336,6 @@ function ShowcasePageInner() {
           <ChevronDown className="w-5 h-5" />
         </motion.a>
       </section>
-
-      {/* ... rest of your sections ... */}
 
       {/* ============================================================
           REORDERED SECTIONS - LOGICAL NARRATIVE FLOW
